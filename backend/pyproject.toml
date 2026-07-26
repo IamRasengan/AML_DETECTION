@@ -1,0 +1,36 @@
+[project]
+name = "aml-agent"
+version = "1.0.0"
+description = "AI-Powered Suspicious Activity Detection Agent (AML) - VIT Campus Hackathon 2026"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "scikit-learn>=1.4.0",
+    "lightgbm>=4.3.0",
+    "shap>=0.45.0",
+    "langgraph>=0.1.5",
+    "langchain>=0.2.0",
+    "langchain-core>=0.2.0",
+    "langchain-openai>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0"]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app", "app.agents", "app.tools", "app.ml"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+app = ["*.py"]
